@@ -56,3 +56,49 @@ int wmain(int argc, wchar_t *argv[])
     printf("String length: %zu", cstrlen(ptr));
     return 0;
 }
+
+
+
+/* linux exmaple */
+#include <stdio.h>
+#include <stddef.h>
+
+/*
+array decays into pointer, so its just pointing to first address.
+we can assign a pointer like this char *ptr = &source[0];
+or has a pointer as paramter in func so its automatically done
+
+for making it a lib like with headers and all
+
+header file content
+
+#ifndef MYSTRING_H
+#define MYSTRING_H
+
+#include <stddef.h>
+
+size_t my_strlen(char source[]);
+
+#endif
+
+MYSTRING_H is a macro that define itself and checks if it is already defined
+**/
+	
+size_t pgstrlen(char *ptr){
+    size_t count = 0;
+    
+    while (*ptr != '\0'){
+        ptr++;
+        count++;
+    }
+    
+    return count;
+}
+
+
+int main()
+{
+    char source[] = "Hello World";
+    printf("The length is %zu", pgstrlen(source));
+    return 0;
+}
